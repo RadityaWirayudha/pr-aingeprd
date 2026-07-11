@@ -27,8 +27,23 @@ interface PrdData {
   sections: { heading: string; content: string }[];
 }
 
+const SESSION_KEY = "aingeprd_session_id";
+
+function getOrCreateSessionId(): string {
+  try {
+    const stored = localStorage.getItem(SESSION_KEY);
+    if (stored) return stored;
+  } catch {}
+  const id = crypto.randomUUID();
+  try {
+    localStorage.setItem(SESSION_KEY, id);
+  } catch {}
+  return id;
+}
+
 export default function ChatPage() {
   const { user } = useUser();
+  const [sessionId] = useState(() => getOrCreateSessionId());
   const [isBlurred, setIsBlurred] = useState(false);
   const [choices, setChoices] = useState<Choices | null>(null);
   const [summary, setSummary] = useState<Summary | null>(null);
@@ -74,6 +89,8 @@ export default function ChatPage() {
 
         <div className="relative h-[calc(100%-52px)]">
           <ChatPanel
+            userId={user?.id ?? null}
+            sessionId={sessionId}
             onPrdGenerated={handleGeneratePrd}
             onShowChoices={handleShowChoices}
             onShowSummary={handleShowSummary}

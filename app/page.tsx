@@ -1,6 +1,5 @@
 "use client";
 
-import { ClerkProvider, Show, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 
 export default function Home() {
@@ -14,21 +13,12 @@ export default function Home() {
           AI-powered PRD Generator. Ceritakan ide productmu, biar AI yang urus PRD-nya.
         </p>
         <div className="flex gap-4 justify-center">
-          <Show when="signed-out">
-            <SignInButton mode="modal">
-              <button className="px-8 py-3 bg-violet-600 hover:bg-violet-500 rounded-lg font-semibold transition-colors">
-                Mulai Sekarang
-              </button>
-            </SignInButton>
-          </Show>
-          <Show when="signed-in">
-            <Link
-              href="/chat"
-              className="px-8 py-3 bg-violet-600 hover:bg-violet-500 rounded-lg font-semibold transition-colors"
-            >
-              Buka Chat
-            </Link>
-          </Show>
+          <Link
+            href="/chat"
+            className="px-8 py-3 bg-violet-600 hover:bg-violet-500 rounded-lg font-semibold transition-colors"
+          >
+            Mulai Sekarang
+          </Link>
         </div>
       </div>
     </div>

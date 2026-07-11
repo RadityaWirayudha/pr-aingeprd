@@ -1,6 +1,6 @@
 "use client";
 
-import { Show, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -42,6 +42,13 @@ export default function DashboardLayout({
           </Link>
         </nav>
         <div className="p-4 border-t border-zinc-800">
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <button className="w-full px-3 py-2 text-sm text-zinc-400 hover:text-white hover:bg-zinc-800/50 rounded-lg transition-colors text-left">
+                Login untuk simpan chat
+              </button>
+            </SignInButton>
+          </Show>
           <Show when="signed-in">
             <UserButton />
           </Show>
